@@ -136,6 +136,12 @@ HERMES_OVERLAYS: Dict[str, HermesOverlay] = {
         transport="openai_chat",
         base_url_env_var="XIAOMI_BASE_URL",
     ),
+    "qwen": HermesOverlay(
+        transport="openai_chat",
+        base_url_override="https://dashscope.aliyuncs.com/api/v1",
+        base_url_env_var="QWEN_BASE_URL",
+        extra_env_vars=("DASHSCOPE_API_KEY",),
+    ),
 }
 
 
@@ -218,8 +224,10 @@ ALIASES: Dict[str, str] = {
     # alibaba
     "dashscope": "alibaba",
     "aliyun": "alibaba",
-    "qwen": "alibaba",
     "alibaba-cloud": "alibaba",
+
+    # qwen
+    "qwen": "qwen",
 
     # huggingface
     "hf": "huggingface",
@@ -251,6 +259,7 @@ _LABEL_OVERRIDES: Dict[str, str] = {
     "openai-codex": "OpenAI Codex",
     "copilot-acp": "GitHub Copilot ACP",
     "xiaomi": "Xiaomi MiMo",
+    "qwen": "Qwen",
     "local": "Local endpoint",
 }
 
